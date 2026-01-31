@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevProjects Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar --> 
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-terminal"></i>
+                    <h1>Varel<span>All Project</span></h1>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3>Master Varel</h3>
+                        <p>Full-Stack Developer</p>
+                        <span class="user-tag">PRO</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-page="dashboard">
+                        <a href="#">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li data-page="projects">
+                        <a href="#">
+                            <i class="fas fa-list-check"></i>
+                            <span>Proyek Saya</span>
+                            <span class="project-count">12</span>
+                        </a>
+                    </li>
+                    <li data-page="calendar">
+                        <a href="#">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Kalender</span>
+                        </a>
+                    </li>
+                    <li data-page="analytics">
+                        <a href="#">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Analitik</span>
+                        </a>
+                    </li>
+                    <li data-page="settings">
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Pengaturan</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="sidebar-section">
+                    <h4>Tags</h4>
+                    <div class="tags-container">
+                        <span class="tag" data-tag="react">React</span>
+                        <span class="tag" data-tag="node">Node.js</span>
+                        <span class="tag" data-tag="python">Python</span>
+                        <span class="tag" data-tag="vue">Vue.js</span>
+                        <span class="tag" data-tag="all">Semua</span>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="status-dot online"></div>
+                    <span>Online</span>
+                </div>
+                <div class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <label for="theme-switch"></label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="page-title">Dashboard</h2>
+                    <div class="breadcrumb">
+                        <span>Dashboard</span> / <span>Overview</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Cari proyek...">
+                    </div>
+                    <button class="btn-primary" id="add-project-btn">
+                        <i class="fas fa-plus"></i> <span class="btn-text">Tambah Proyek</span>
+                    </button>
+                    <div class="notification" id="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="quick-btn" id="export-btn" title="Export Data">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="quick-btn" id="refresh-btn" title="Refresh">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Page -->
+            <div class="page-content active" id="dashboard-page">
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-projects">12</h3>
+                            <p>Total Proyek</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 8%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completed-projects">8</h3>
+                            <p>Selesai</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 12%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="progress-projects">3</h3>
+                            <p>Dalam Proses</p>
+                        </div>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> 5%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="late-projects">1</h3>
+                            <p>Terlambat</p>
+                        </div>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> 3%
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Status Proyek</h3>
+                            <select id="chart-period">
+                                <option value="month">Bulan Ini</option>
+                                <option value="quarter">Kuartal Ini</option>
+                                <option value="year">Tahun Ini</option>
+                            </select>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="status-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Progress Timeline</h3>
+                            <div class="chart-legend">
+                                <span class="legend-item"><i class="fas fa-circle" style="color: #64ffda;"></i> Dimulai</span>
+                                <span class="legend-item"><i class="fas fa-circle" style="color: #28a745;"></i> Selesai</span>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="timeline-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Projects & Activity -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Proyek Terbaru</h3>
+                            <a href="#" class="view-all">Lihat Semua</a>
+                        </div>
+                        <div class="recent-projects" id="recent-projects">
+                            <!-- Recent projects will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Aktivitas Terbaru</h3>
+                            <button class="refresh-btn-small" id="refresh-activity">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="activity-list" id="recent-activity">
+                            <!-- Activities will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Projects Page -->
+            <div class="page-content" id="projects-page">
+                <div class="page-header">
+                    <h3>Daftar Proyek</h3>
+                    <div class="page-actions">
+                        <div class="filter-controls">
+                            <select id="filter-status">
+                                <option value="all">Semua Status</option>
+                                <option value="completed">Selesai</option>
+                                <option value="in-progress">Dalam Proses</option>
+                                <option value="pending">Tertunda</option>
+                            </select>
+                            <select id="filter-priority">
+                                <option value="all">Semua Prioritas</option>
+                                <option value="high">Prioritas Tinggi</option>
+                                <option value="medium">Prioritas Sedang</option>
+                                <option value="low">Prioritas Rendah</option>
+                            </select>
+                            <select id="filter-tech">
+                                <option value="all">Semua Teknologi</option>
+                                <option value="react">React</option>
+                                <option value="node">Node.js</option>
+                                <option value="python">Python</option>
+                                <option value="vue">Vue.js</option>
+                                <option value="angular">Angular</option>
+                                <option value="flutter">Flutter</option>
+                                <option value="laravel">Laravel</option>
+                                <option value="java">Java</option>
+                            </select>
+                        </div>
+                        <button class="btn-secondary" id="clear-filters">
+                            <i class="fas fa-filter-circle-xmark"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Projects Container -->
+                <div class="projects-container" id="projects-container">
+                    <!-- Projects will be loaded here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3>Tidak ada proyek yang ditemukan</h3>
+                    <p>Coba ubah filter atau tambahkan proyek baru</p>
+                    <button class="btn-primary" id="add-first-project">
+                        <i class="fas fa-plus"></i> Tambah Proyek Pertama
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Calendar Page -->
+            <div class="page-content" id="calendar-page">
+                <div class="page-header">
+                    <h3>Kalender Proyek</h3>
+                    <div class="calendar-controls">
+                        <button class="btn-secondary" id="today-btn">
+                            <i class="fas fa-calendar-day"></i> Hari Ini
+                        </button>
+                        <div class="month-navigation">
+                            <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <h4 id="current-month">Desember 2023</h4>
+                            <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <select id="calendar-view">
+                            <option value="month">Bulanan</option>
+                            <option value="week">Mingguan</option>
+                            <option value="day">Harian</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="calendar-wrapper">
+                    <div class="calendar-sidebar">
+                        <div class="calendar-date-info">
+                            <h4 id="selected-date">Senin, 18 Des 2023</h4>
+                            <p id="selected-day-projects">3 proyek terjadwal</p>
+                        </div>
+                        <div class="calendar-events" id="day-events">
+                            <!-- Day events will be loaded here -->
+                        </div>
+                        <div class="calendar-legend">
+                            <div class="legend-item">
+                                <span class="legend-color start"></span>
+                                <span>Mulai Proyek</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color deadline"></span>
+                                <span>Deadline</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color progress"></span>
+                                <span>Dalam Proses</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-main">
+                        <div class="calendar-grid" id="calendar-container">
+                            <!-- Calendar will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analytics Page -->
+            <div class="page-content" id="analytics-page">
+                <div class="page-header">
+                    <h3>Analitik Proyek</h3>
+                    <div class="analytics-period">
+                        <select id="analytics-period">
+                            <option value="30">30 Hari Terakhir</option>
+                            <option value="90">90 Hari Terakhir</option>
+                            <option value="180">6 Bulan Terakhir</option>
+                            <option value="365">Tahun Ini</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card large">
+                        <div class="card-header">
+                            <h4>Performance Timeline</h4>
+                            <div class="card-actions">
+                                <button class="chart-btn active" data-chart="line">
+                                    <i class="fas fa-chart-line"></i>
+                                </button>
+                                <button class="chart-btn" data-chart="bar">
+                                    <i class="fas fa-chart-bar"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="performance-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h4>Distribusi Teknologi</h4>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="tech-distribution-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h4>Completion Rate</h4>
+                        </div>
+                        <div class="completion-rate">
+                            <div class="rate-circle">
+                                <svg width="120" height="120" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="#233554" stroke-width="12"/>
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="#64ffda" stroke-width="12" 
+                                            stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="67.8584"/>
+                                </svg>
+                                <div class="rate-text">
+                                    <span class="rate-value">80%</span>
+                                    <span class="rate-label">Success Rate</span>
+                                </div>
+                            </div>
+                            <div class="rate-stats">
+                                <div class="rate-stat">
+                                    <span class="stat-value">12</span>
+                                    <span class="stat-label">Total Projects</span>
+                                </div>
+                                <div class="rate-stat">
+                                    <span class="stat-value">8</span>
+                                    <span class="stat-label">Completed</span>
+                                </div>
+                                <div class="rate-stat">
+                                    <span class="stat-value">4</span>
+                                    <span class="stat-label">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card large">
+                        <div class="card-header">
+                            <h4>Project Metrics</h4>
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <span class="metric-value">14.5</span>
+                                    <span class="metric-label">Avg. Days to Complete</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <span class="metric-value">92%</span>
+                                    <span class="metric-label">On-Time Delivery</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon">
+                                    <i class="fas fa-code-branch"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <span class="metric-value">4.8</span>
+                                    <span class="metric-label">Avg. Technologies per Project</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon">
+                                    <i class="fas fa-bug"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <span class="metric-value">3.2</span>
+                                    <span class="metric-label">Avg. Issues per Project</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Page -->
+            <div class="page-content" id="settings-page">
+                <div class="page-header">
+                    <h3>Pengaturan</h3>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h4><i class="fas fa-user-cog"></i> Profil Pengguna</h4>
+                        </div>
+                        <div class="settings-body">
+                            <div class="form-group">
+                                <label for="user-name">Nama</label>
+                                <input type="text" id="user-name" value="Dev Master">
+                            </div>
+                            <div class="form-group">
+                                <label for="user-email">Email</label>
+                                <input type="email" id="user-email" value="dev@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="user-role">Role</label>
+                                <select id="user-role">
+                                    <option value="developer">Developer</option>
+                                    <option value="lead">Lead Developer</option>
+                                    <option value="manager">Project Manager</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary" id="save-profile">
+                                <i class="fas fa-save"></i> Simpan Profil
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h4><i class="fas fa-bell"></i> Notifikasi</h4>
+                        </div>
+                        <div class="settings-body">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h5>Email Notifications</h5>
+                                    <p>Kirim notifikasi via email</p>
+                                </div>
+                                <div class="toggle-switch small">
+                                    <input type="checkbox" id="email-notif" checked>
+                                    <label for="email-notif"></label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h5>Project Updates</h5>
+                                    <p>Notifikasi update proyek</p>
+                                </div>
+                                <div class="toggle-switch small">
+                                    <input type="checkbox" id="project-notif" checked>
+                                    <label for="project-notif"></label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h5>Deadline Reminders</h5>
+                                    <p>Pengingat deadline proyek</p>
+                                </div>
+                                <div class="toggle-switch small">
+                                    <input type="checkbox" id="deadline-notif" checked>
+                                    <label for="deadline-notif"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h4><i class="fas fa-palette"></i> Tampilan</h4>
+                        </div>
+                        <div class="settings-body">
+                            <div class="theme-selector">
+                                <div class="theme-option active" data-theme="dark">
+                                    <div class="theme-preview dark-theme"></div>
+                                    <span>Dark Mode</span>
+                                </div>
+                                <div class="theme-option" data-theme="light">
+                                    <div class="theme-preview light-theme"></div>
+                                    <span>Light Mode</span>
+                                </div>
+                                <div class="theme-option" data-theme="blue">
+                                    <div class="theme-preview blue-theme"></div>
+                                    <span>Blue Mode</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="font-size">Ukuran Font</label>
+                                <select id="font-size">
+                                    <option value="small">Kecil</option>
+                                    <option value="medium" selected>Sedang</option>
+                                    <option value="large">Besar</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h4><i class="fas fa-database"></i> Data Management</h4>
+                        </div>
+                        <div class="settings-body">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h5>Export Data</h5>
+                                    <p>Export semua data proyek ke JSON</p>
+                                </div>
+                                <button class="btn-secondary" id="export-data">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h5>Backup Data</h5>
+                                    <p>Buat backup data proyek</p>
+                                </div>
+                                <button class="btn-secondary" id="backup-data">
+                                    <i class="fas fa-save"></i> Backup
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h5>Reset Data</h5>
+                                    <p>Reset semua data ke default</p>
+                                </div>
+                                <button class="btn-danger" id="reset-data">
+                                    <i class="fas fa-trash"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal untuk tambah/edit proyek -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Tambah Proyek Baru</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="project-form">
+                    <div class="form-group">
+                        <label for="project-name">Nama Proyek <span class="required">*</span></label>
+                        <input type="text" id="project-name" placeholder="Contoh: Sistem Manajemen Inventori" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-desc">Deskripsi Proyek</label>
+                        <textarea id="project-desc" rows="3" placeholder="Deskripsi singkat tentang proyek..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="project-tech">Teknologi <span class="required">*</span></label>
+                            <div class="tech-selector">
+                                <div class="tech-options">
+                                    <div class="tech-option" data-tech="react">
+                                        <i class="fab fa-react"></i> React
+                                    </div>
+                                    <div class="tech-option" data-tech="node">
+                                        <i class="fab fa-node-js"></i> Node.js
+                                    </div>
+                                    <div class="tech-option" data-tech="python">
+                                        <i class="fab fa-python"></i> Python
+                                    </div>
+                                    <div class="tech-option" data-tech="vue">
+                                        <i class="fab fa-vuejs"></i> Vue.js
+                                    </div>
+                                    <div class="tech-option" data-tech="angular">
+                                        <i class="fab fa-angular"></i> Angular
+                                    </div>
+                                    <div class="tech-option" data-tech="laravel">
+                                        <i class="fab fa-laravel"></i> Laravel
+                                    </div>
+                                    <div class="tech-option" data-tech="flutter">
+                                        <i class="fab fa-flutter"></i> Flutter
+                                    </div>
+                                    <div class="tech-option" data-tech="java">
+                                        <i class="fab fa-java"></i> Java
+                                    </div>
+                                </div>
+                                <input type="hidden" id="project-tech" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="project-status">Status <span class="required">*</span></label>
+                            <select id="project-status" required>
+                                <option value="">Pilih Status</option>
+                                <option value="completed">Selesai</option>
+                                <option value="in-progress">Dalam Proses</option>
+                                <option value="pending">Tertunda</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-priority">Prioritas <span class="required">*</span></label>
+                            <select id="project-priority" required>
+                                <option value="">Pilih Prioritas</option>
+                                <option value="high">Tinggi</option>
+                                <option value="medium">Sedang</option>
+                                <option value="low">Rendah</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="project-start">Tanggal Mulai <span class="required">*</span></label>
+                            <input type="date" id="project-start" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-deadline">Tanggal Deadline <span class="required">*</span></label>
+                            <input type="date" id="project-deadline" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-progress">Progress (%)</label>
+                        <div class="progress-input">
+                            <input type="range" id="project-progress" min="0" max="100" value="0">
+                            <span id="progress-value">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-url">URL Proyek (GitHub, dll.)</label>
+                        <input type="url" id="project-url" placeholder="https://github.com/username/project">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-tags">Tags (pisahkan dengan koma)</label>
+                        <input type="text" id="project-tags" placeholder="react, nodejs, mongodb">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary close-modal">Batal</button>
+                        <button type="submit" class="btn-primary" id="save-project">
+                            <i class="fas fa-save"></i> Simpan Proyek
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notification-panel">
+        <div class="notification-header">
+            <h4>Notifikasi</h4>
+            <button class="close-notifications">&times;</button>
+        </div>
+        <div class="notification-list">
+            <!-- Notifications will be loaded here -->
+        </div>
+        <div class="notification-footer">
+            <button class="btn-secondary" id="mark-all-read">
+                <i class="fas fa-check-double"></i> Tandai Semua Dibaca
+            </button>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="notification-toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">Proyek berhasil ditambahkan!</span>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Memuat data...</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
